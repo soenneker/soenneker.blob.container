@@ -46,6 +46,6 @@
     <ItemGroup>
         <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.921" />
-        <PackageReference Include="Soenneker.Utils.HttpClientCache" Version="11.0.2182" />
+        <PackageReference Include="Soenneker.Utils.HttpClientCache" Version="11.0.2183" />
     </ItemGroup>
 </Project>

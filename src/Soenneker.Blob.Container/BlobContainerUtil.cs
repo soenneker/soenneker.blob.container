@@ -37,7 +37,8 @@ public sealed class BlobContainerUtil : IBlobContainerUtil
 
         _connectionString = config.GetStringStrict("Azure:Storage:Blob:ConnectionString");
 
-        _blobClientOptions = new AsyncSingleton<BlobClientOptions>(CreateBlobClientOptions);
+        _blobClientOptions = new AsyncSingleton<BlobClientOptions>(this,
+            static (state, token) => ((BlobContainerUtil)state).CreateBlobClientOptions(token));
         _blobContainerClients = new SingletonDictionary<BlobContainerClient, PublicAccessType>(CreateBlobContainerClient);
     }
 

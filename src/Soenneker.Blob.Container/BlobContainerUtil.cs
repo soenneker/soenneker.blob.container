@@ -1,4 +1,5 @@
-﻿using System.Net.Http;
+﻿using System;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.Pipeline;
@@ -20,6 +21,9 @@ namespace Soenneker.Blob.Container;
 /// <inheritdoc cref="IBlobContainerUtil"/>
 public sealed class BlobContainerUtil : IBlobContainerUtil
 {
+    private static readonly Action<ILogger, string, Exception?> _logConnecting =
+        LoggerMessage.Define<string>(LogLevel.Information, default, "Connecting to Azure Blob container ({container})...", new LogDefineOptions { SkipEnabledCheck = true });
+
     private const string _httpClientKey = nameof(BlobContainerUtil);
 
     private readonly ILogger<BlobContainerUtil> _logger;
@@ -58,7 +62,8 @@ public sealed class BlobContainerUtil : IBlobContainerUtil
         BlobClientOptions options = await _blobClientOptions.Get(token)
                                                             .NoSync();
 
-        _logger.LogInformation("Connecting to Azure Blob container ({container})...", containerName);
+        if (_logger.IsEnabled(LogLevel.Information))
+            _logConnecting(_logger, containerName, null);
 
         var containerClient = new BlobContainerClient(_connectionString, containerName, options);
 
